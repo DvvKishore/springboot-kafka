@@ -1,0 +1,33 @@
+kafka-topics.sh --create \
+--topic order-topic \
+--bootstrap-server localhost:9092 \
+--partitions 3 \
+--replication-factor 1
+
+
+
+Cd kafka
+bin\windows\kafka-storage.bat random-uuid -> we willget random id(GEF4owAIQQaeu81G2ykL7Q)  -step1
+bin\windows\kafka-storage.bat format -t yqwF3Ds7Sei9OhM4-AsAIg -c config\kraft\server.properties -step2
+bin\windows\kafka-server-start.bat config\kraft\server.properties  -step3 -Kafaka server started
+
+Producer
+bin\windows\kafka-topics.bat --create --topic test-topic --bootstrap-server localhost:9092 -> create topic ->step4
+
+
+bin\windows\kafka-topics.bat --create --topic order-topic --bootstrap-server localhost:9092 --partitions 3 --replication-factor 1 -Create partion topic
+
+bin\windows\kafka-console-producer.bat --topic test-topic --bootstrap-server localhost:9092   ->produce message
+
+bin\windows\kafka-topics.bat --list --bootstrap-server localhost:9092  ->Check All Existing Topics
+
+bin\windows\kafka-topics.bat --describe --topic order-topic --bootstrap-server localhost:9092  ->Check Partitions of a Specific Topic
+
+bin\windows\kafka-console-consumer.bat --topic order-topic --bootstrap-server localhost:9092 --from-beginning --property print.partition=true  ->See Which Partition Received the Message
+
+
+Consumer
+>bin\kafka-console-consumer.bat --topic test-topic --from-begining --bootstrap-server localhost:9092  ->recevie message
+
+bin\windows\kafka-console-consumer.bat --topic order-topic --from-beginning --bootstrap-server localhost:9092
+bin\windows\kafka-console-consumer.bat --topic order-topic --group order-group --bootstrap-server localhost:9092
